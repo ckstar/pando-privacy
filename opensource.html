@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源许可与源码获取 · Pando</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g1" x1="0.05" y1="0" x2="0.95" y2="1"><stop offset="0" stop-color="#6E92FF"/><stop offset="1" stop-color="#1B47D6"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEAB3"/><stop offset="1" stop-color="#FFC53D"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#g1)" d="M14 6 H38 a16 16 0 0 1 0 32 H26 V58 H14 Z M34.90 14.10 L37.13 19.77 L42.80 22.00 L37.13 24.23 L34.90 29.90 L32.67 24.23 L27.00 22.00 L32.67 19.77 Z"/><path fill="url(#g2)" d="M34.90 14.10 L37.13 19.77 L42.80 22.00 L37.13 24.23 L34.90 29.90 L32.67 24.23 L27.00 22.00 L32.67 19.77 Z"/></svg><span class="brand-text"><b>Pando</b><small>CPRC 创阅工坊</small></span></a>
+<nav class="site-nav"><a href="privacy-zh.html">隐私政策</a><a href="privacy-en.html">Privacy</a><a href="eula.html">EULA</a><a href="opensource.html">开源许可</a></nav>
+</div></header>
+<main class="wrap content">
+
+<h1>开源许可与源码获取</h1>
+<p class="lead">Pando 使用多个开源组件。本页给出主要组件、许可证，以及源码与重链接材料的获取方式。</p>
+
+<div class="banner">完整第三方声明随应用包提供，并可在应用内「关于 → 查看开源许可」离线阅读；
+本页只覆盖主要组件与 Qt / pdfium 的源码要约。</div>
+
+<h2>1. Qt 6（LGPL-3.0-only）</h2>
+<p>Pando 以<b>动态链接</b>方式使用 Qt 6.12.0（Core / Gui / Widgets / Svg / PrintSupport）。
+依据 LGPLv3，你可以修改 Qt 库并在符合许可证的前提下替换使用。</p>
+<ul>
+  <li><b>源码</b>：Qt 官方发布页
+    <a href="https://download.qt.io/official_releases/qt/">download.qt.io/official_releases/qt</a>
+    （版本 6.12.0）；也可按下述方式向我们索取。</li>
+  <li><b>书面要约</b>：自你取得本软件之日起至少 <b>3 年</b>内，发邮件至
+    <a href="mailto:kmatrix2020@outlook.com">kmatrix2020@outlook.com</a>
+    可索取 Qt 6.12.0 源码副本；我们仅收取介质与寄送成本。</li>
+  <li><b>重链接材料</b>：应请求提供应用目标文件、链接命令行与 MSVC 工具集版本，
+    便于你把修改后的 Qt 库重新链接进本应用。MSIX 安装目录为只读，修改后的库需通过
+    重新打包/侧载方式使用（参见微软 MSIX 文档）；我们仍会按要求提供重链接材料。</li>
+  <li><b>构建参数</b>：Qt 6.12.0，MSVC 2022（v143 工具集），x64，Release，动态 CRT；
+    具体编译选项与 CMake 配置随重链接材料一并提供。</li>
+</ul>
+
+<h2>2. pdfium（BSD-3-Clause / Apache-2.0，经 CPRC 修改）</h2>
+<p>Pando 使用 pdfium 的 x64 Release 构建（commit <code>9976ca5</code>），并应用了本项目
+5 处补丁（内容矩阵、对象位图、表单导出、导出符号等）。补丁集与修改后的源码可应请求提供。</p>
+<ul>
+  <li>上游源码：<a href="https://pdfium.googlesource.com/pdfium/">pdfium.googlesource.com/pdfium</a></li>
+  <li>本项目补丁：发邮件至上述邮箱索取（主题注明 <code>pdfium patches</code>）。</li>
+</ul>
+
+<h2>3. PoDoFo（MPL-2.0）</h2>
+<p>Pando 使用 PoDoFo 1.2.0 的 PDF 结构级能力（大纲、元数据、加密、签名验证等）。
+PoDoFo 以 MPL-2.0 授权，源码可从上游获取；如你请求，我们可提供本应用对应的源码副本。</p>
+<ul>
+  <li>上游源码：<a href="https://github.com/podofo/podofo">github.com/podofo/podofo</a>（1.2.0）</li>
+</ul>
+
+<h2>4. 其他主要组件</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>组件</th><th>许可证</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>ElaWidgetTools</td><td>MIT</td><td>界面控件库</td></tr>
+<tr><td>ADVobfuscator</td><td>BSD-3-Clause</td><td>编译期字符串混淆（仅 auth 模块）</td></tr>
+<tr><td>OpenSSL 3</td><td>Apache-2.0</td><td>PDF 加密/签名涉及的通用密码学（PoDoFo 依赖）</td></tr>
+</tbody></table></div>
+<p>此外还有 FreeType、libpng、libtiff、zlib、bzip2、libexpat、libxml2、libjpeg-turbo、
+libiconv、liblzma、brotli、fontconfig 等传递依赖，均按其各自许可证分发；完整清单与
+许可证文本见应用内「关于 → 查看开源许可」及随包 <code>THIRD-PARTY-NOTICES</code> 与
+<code>licenses/</code> 目录。</p>
+
+<h2>5. 联系方式</h2>
+<p>邮箱：<a href="mailto:kmatrix2020@outlook.com">kmatrix2020@outlook.com</a><br>
+主题格式：<code>Open-source request: &lt;component&gt;</code>。我们通常在 15 个工作日内答复。</p>
+
+<h2>English summary</h2>
+<p>Pando includes Qt 6.12.0 under <b>LGPL-3.0-only</b>, dynamically linked. The complete
+corresponding source code of Qt 6.12.0, together with relinking material for the application
+(object files, link command line and toolset version), can be obtained from us by email at
+<a href="mailto:kmatrix2020@outlook.com">kmatrix2020@outlook.com</a>; our written offer is
+valid for at least three years from the date you obtained the software. We only charge the
+cost of the medium and shipping.</p>
+<p>pdfium is used under BSD-3-Clause / Apache-2.0 with five CPRC patches
+(commit <code>9976ca5</code>); the patch set is available on request. PoDoFo is used under
+MPL-2.0. Full third-party notices and licence texts are available in-app under
+<b>About → Third-party licences</b> and in the package's <code>THIRD-PARTY-NOTICES</code> and
+<code>licenses/</code> directory.</p>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>© 2026 CPRC 创阅工坊 · Pando · <a href="mailto:kmatrix2020@outlook.com">kmatrix2020@outlook.com</a></p>
+<p class="muted">More Than PDF. 不止于 PDF.</p>
+</div></footer>
+</body>
+</html>
