@@ -1,4 +1,4 @@
-# Pando 公开政策站（GitHub Pages）
+# Pando PDF 公开政策站（GitHub Pages）
 
 本目录是可直接托管的**纯静态站点**（无外部依赖、无构建步骤），用于：
 
@@ -23,25 +23,20 @@
    HTTPS、无需登录、内容完整。
 7. 把这个 URL 填进 Partner Center → **Properties → Privacy policy URL**。
 
-## 发布前必须替换的占位符（页面里黄色高亮）
+## 生成时已自动填入（无需手工改）
 
-| 文件 | 占位符 | 替换为 |
-| --- | --- | --- |
-| `privacy-zh.html` | `[商店应用标识]` | Partner Center 的应用标识 |
-| `privacy-zh.html` | `[隐私政策 URL]` | 本站 `privacy-zh.html` 的完整 URL |
-| `privacy-zh.html` | `[通信地址]` | 可留空或填联系邮箱（个人开发者） |
-| `privacy-en.html` | `[Store identity]` | 同上（英文） |
-| `privacy-en.html` | `[Privacy policy URL]` | 英文页完整 URL |
-| `privacy-en.html` | `[Mailing address]` | 可留空或填邮箱 |
-| `eula.html` | `<开发者真实姓名>` 等 | 法务定稿后替换/删除 |
-| `eula.html` | `<https://example.com/...>` | 改为本站对应页面 URL |
+| 项 | 值 |
+| --- | --- |
+| 应用名 / App Name | `Pando PDF` |
+| 商店标识 | `9N63BGXHDXC5`（Store ID） |
+| 隐私政策 URL（zh） | `https://ckstar.github.io/pando-privacy/privacy-zh.html` |
+| 隐私政策 URL（en） | `https://ckstar.github.io/pando-privacy/privacy-en.html` |
+| 通信地址 / Mailing address | 以邮箱联系（个人开发者） |
 
-> 页面的「应用名称 / App Name / Effective date」已自动填为 **Pando** 与 **2026-11-05**；
-> 其余高亮项需人工替换，**带高亮占位符的页面不要直接提交商店**。
->
-> 替换完成后，删除页面顶部的黄色提示条（`<div class="banner">…</div>`）；EULA 的
-> 草案提示条在法务定稿后删除。
->
+> 以上值写在 `tools/site_build/build_site.py` 顶部；换仓库/域名时改那里再重跑生成器。
+> 隐私页生成后**不应再有高亮占位符**；`eula.html` 仍保留草案 banner 与法务占位符
+> （`<开发者真实姓名>` 等，法务定稿后处理）。
+
 > 商店 Properties 建议填 `privacy-zh.html` 的完整 URL（面向中文用户）或
 > `privacy-en.html`（面向英文市场）。
 
