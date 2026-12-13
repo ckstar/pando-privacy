@@ -28,7 +28,7 @@
 | 项 | 值 |
 | --- | --- |
 | 应用名 / App Name | `Pando PDF` |
-| 商店标识 | `9N63BGXHDXC5`（Store ID） |
+| 商店标识 | `9P54FW96NF0F`（Store ID） |
 | 隐私政策 URL（zh） | `https://ckstar.github.io/pando-privacy/privacy-zh.html` |
 | 隐私政策 URL（en） | `https://ckstar.github.io/pando-privacy/privacy-en.html` |
 | 通信地址 / Mailing address | 以邮箱联系（个人开发者） |
